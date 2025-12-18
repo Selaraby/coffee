@@ -1,0 +1,190 @@
+/************************************* Start global rules **********************************************/
+@font-face {
+  font-family: 'Cairo';
+  src: url('../fonts/Cairo-VariableFont_slnt,wght.ttf') format('truetype');
+  font-weight: 100 900; /* يدعم كل الأوزان */
+  font-style: normal;
+}
+
+:root{
+    --mainColorDark: #4B3621;
+    --mainColorLight: #A67C52;
+    --mainColorBeige: #F5F0E1;
+    
+    --scondColorCoca: #6F4E37;
+    --scondColorGolden: #D4AF37;
+    --scondeColorWramOrange: #E27D60;
+
+    --colorOff-WhiteBk: #FAF8F0;
+    --colorLightGray: #E0E0E0;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+body{
+    background-color: var(--mainColorDark);
+    font-family: 'Cairo', 'sans-serif';
+
+}
+a{
+    text-decoration: none;
+}
+ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.container{
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: auto;
+    margin-right: auto;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+/** Small **/
+@media (min-width: 768px){
+    .container{
+        width: 90%;
+    }
+}
+/** Medium **/
+@media (min-width: 992px){
+    .container{
+        width: 90%;
+    }
+}
+/** Large **/
+@media (min-width: 1200px){
+    .container{
+        width: 90%;
+    }
+}
+/************************************* End global rules**********************************************/
+
+
+/************************************* Start Header **********************************************/
+.header{
+    /*width: 100%;*/
+    height: 100vh; /* يملى الشاشة كلها */
+    background-image: url("../images/Background.jpg"); /* مسار الصورة */
+    background-size: cover;     /* تكبير وتصغير الصورة بما يناسب المساحة */
+    background-position: center; /* توسيط الصورة */
+    background-repeat: no-repeat;
+
+}
+
+.navbar-icons .container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.header .navbar-icons{
+    background-color: var(--mainColorBeige);
+    margin-top: 50px;
+
+}
+.header .navbar-icons .logo{
+    display: inline-block; 
+    width: 150px;
+    height: 95px;
+    background-size: contain;
+    background-position: center;
+    background-image: url("../images/logo/coffeeLogo.png");
+    background-repeat: no-repeat;
+
+}
+.header .navbar-icons .main-nav{
+    display: flex;              /* يخلي عناصر li جنب بعض */
+    gap: 30px;                  /* مسافة بين العناصر */
+    align-items: center;
+}
+
+.main-nav li a {
+    text-transform: uppercase;  /* يحول الحروف كلها لكابيتال */
+    font-size: 18px;            /* حجم الخط الأساسي */
+    font-weight: 600;           /* ثقيل شوية عشان يبان كويس */
+    color: var(--mainColorDark);
+    padding: 8px 15px;             /* مساحة حول النص لتظهر الخلفية كويس */
+    border-radius: 5px;            /* زوايا دائرية بسيطة */
+    transition: all 0.3s ease;     /* لتسلسل الحركة */
+}
+.main-nav li a:hover {
+    transform: translateY(-3px) scale(1.1);  /* حركة تكبير ورفع */
+    color: var(--colorOff-WhiteBk);          /* لون النص يتغير */
+    background-color: var(--scondColorGolden); /* الخلفية تتغير عند Hover */
+}
+
+.material-symbols-outlined{
+    font-size: 30px;             /* تكبير الأيقونة */
+    color: var(--mainColorDark);  /* لون الأيقونة الأساسي */
+    cursor: pointer;              /* مؤشر الماوس يتغير عند المرور */
+    transition: all 0.3s ease;    /* حركة سلسة عند Hover */
+}
+.material-symbols-outlined:hover {
+    color: var(--scondColorGolden);  /* تغيير اللون عند Hover */
+    transform: scale(1.2);           /* تكبير الأيقونة 20% */
+}
+
+/* الحاوية الرئيسية لمحتوى الهيدر */
+.header-content {
+    height: calc(100vh - 100px); /* تخلي القسم بطول الشاشة بالكامل */
+    display: flex; /* تخلّي العناصر جوّاها على خط واحد وتساعد على المحاذاة */
+    align-items: center; /* تنزل المحتوى في منتصف الشاشة عموديًا */
+}
+
+/* حاوية النصوص داخل الهيدر */
+.header-content .container {
+    text-align: left; /* محاذاة النصوص ناحية الشمال */
+    color: white; /* لون الخط أبيض */
+    width: 90%; /* يمنع امتداد النصوص بعرض الشاشة كلها */
+}
+
+/* نص الترحيب الصغير */
+.header-content h3 {
+    font-size: 20px; /* حجم الخط */
+    letter-spacing: 2px; /* تباعد بسيط بين الحروف */
+    margin-bottom: 10px; /* مسافة تحت العنصر */
+    color: var(--mainColorBeige); /* لون ذهبي/بيچ من الألوان المختارة */
+    margin-bottom: 0;
+}
+
+/* العنوان الرئيسي الكبير */
+.header-content h1 {
+    font-size: 45px; /* حجم كبير للهيرو سيكشن */
+    font-weight: 900; /* تخين جدًا */
+    margin-bottom: 10px; /* مسافة تحت العنصر */
+    margin-top: 5px;
+}
+
+/* العنوان الفرعي */
+.header-content h2 {
+    font-size: 45px; /* حجم متوسط */
+    font-weight: 700; /* تخين نوعًا ما */
+    margin-bottom: 25px; /* مسافة أكبر قبل الزرار */
+    margin-top: 5px;
+}
+
+/* تصميم زرار Order Now */
+.header-content button {
+    padding: 12px 30px; /* ارتفاع وعرض داخلي للزرار */
+    font-size: 18px; /* حجم الخط */
+    background-color: var(--scondColorGolden); /* لون الزرار */
+    border: none; /* بدون حدود */
+    color: white; /* لون النص */
+    border-radius: 30px; /* يجعل الزرار دائري من الأطراف */
+    cursor: pointer; /* المؤشر يصبح شكل اليد عند المرور فوقه */
+    transition: 0.3s; /* تفعيل تأثيرات الحركة */
+    text-transform: uppercase;
+}
+
+/* شكل الزرار عند عمل Hover */
+.header-content button:hover {
+    background-color: var(--mainColorLight); /* تغيير لون الخلفية */
+    transform: translateX(5px); /* حركة خفيفة يمين */
+}
+
+/************************************* End Header **********************************************/
+
